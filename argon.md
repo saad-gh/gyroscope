@@ -2,8 +2,8 @@
 Let $\{\hat{E}_x, \hat{E}_y, \hat{E}_z\}$ be the fixed inertial (lab) basis, $\{\hat{x}(t), \hat{y}(t), \hat{z}(t)\}$ be the rotating unprimed orthonormal basis, and $\{\hat{x}'(t), \hat{y}'(t), \hat{z}'(t)\}$ be the rotating primed orthonormal basis, all sharing the origin $O$.
 1. Unprimed circle (lies in the unprimed $yz$-plane, normal $\hat{x}(t)$):
 $$\mathbf{r}(\phi, t) = R\cos\phi\,\hat{y}(t) + R\sin\phi\,\hat{z}(t)$$
-The point to be traced on the sphere of radius $R$ is:
-$$\mathbf{P}(t) = -R\cos\alpha\,\hat{\mathbf{x}}(t) + R\sin\alpha\,\hat{\mathbf{z}}(t)$$
+The antipodal points to be traced on the sphere of radius $R$ are $\pm\mathbf{P}(t)$, where:
+$$\mathbf{P}(t) = -R\cos\alpha\,\hat{\mathbf{x}}(t) + R\sin\alpha\,\hat{\mathbf{z}}(t), \qquad -\mathbf{P}(t) = R\cos\alpha\,\hat{\mathbf{x}}(t) - R\sin\alpha\,\hat{\mathbf{z}}(t)$$
 2. Primed circle (lies in the primed $y'z'$-plane, normal $\hat{x}'(t)$):
 $$\mathbf{r}'(\phi', t) = R\cos\phi'\,\hat{y}'(t) + R\sin\phi'\,\hat{z}'(t)$$
 3. The $z = 0$ Dynamic Plane and Line of Intersection:
@@ -11,11 +11,11 @@ $$\mathbf{r}'(\phi', t) = R\cos\phi'\,\hat{y}'(t) + R\sin\phi'\,\hat{z}'(t)$$
 - At $z = \pm R$, it is tangent to the unprimed circle at a single point $\pm R\hat{z}(t)$.
 - At $z = 0$, it is the unprimed $xy$-plane ($\mathbf{r} \cdot \hat{z}(t) = 0$), which intersects the unprimed circle at the two antipodal points $\pm R\hat{y}(t)$ ($\phi = 0, \pi$).
 - Since the two circles intersect in this $z = 0$ plane, the unit vector across the two intersecting points (the line of nodes) is $\hat{y}(t)$.
-4. Inter-plane Angle ($\alpha = 45^\circ = \frac{\pi}{4}$):
-Since both normals $\hat{x}(t)$ and $\hat{x}'(t)$ are perpendicular to the intersection line $\hat{y}(t)$, the $45^\circ$ angle between the two circle planes means:
-$$\hat{x}(t) \cdot \hat{x}'(t) = \cos\alpha = \frac{\sqrt{2}}{2}$$
-Taking the unprimed frame aligned with the inertial frame at $t = 0$, i.e., $\hat{x}(0)=\hat{E}_x,\ \hat{y}(0)=\hat{E}_y,\ \hat{z}(0)=\hat{E}_z$, the initial primed normal is tilted by $\alpha = \frac{\pi}{4}$ about $\hat{E}_y$:
-$$\hat{x}'(0) = R_y(-\alpha)\hat{E}_x = \cos\alpha\,\hat{E}_x + \sin\alpha\,\hat{E}_z = \frac{\sqrt{2}}{2}\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$$
+4. Inter-plane Angle ($\alpha \in [0^\circ, 90^\circ]$, default $\alpha = 45^\circ = \frac{\pi}{4}$):
+Since both normals $\hat{x}(t)$ and $\hat{x}'(t)$ are perpendicular to the intersection line $\hat{y}(t)$, the angle $\alpha$ between the two circle planes means:
+$$\hat{x}(t) \cdot \hat{x}'(t) = \cos\alpha$$
+Taking the unprimed frame aligned with the inertial frame at $t = 0$, i.e., $\hat{x}(0)=\hat{E}_x,\ \hat{y}(0)=\hat{E}_y,\ \hat{z}(0)=\hat{E}_z$, the initial primed normal is tilted by $\alpha$ about $\hat{E}_y$:
+$$\hat{x}'(0) = R_y(-\alpha)\hat{E}_x = \cos\alpha\,\hat{E}_x + \sin\alpha\,\hat{E}_z = \begin{bmatrix} \cos\alpha \\ 0 \\ \sin\alpha \end{bmatrix}$$
 2. Coupling the Two Rotations ($\omega_1 = \omega$ and $\omega_2 = \frac{\omega}{4}$)
 There is a key kinematic distinction in how the two rotations combine in 3D:
 Case A: Hierarchical / Precessing Coupling (Dynamic $\hat{x}'(t)$ — Non-trivial Gyroscopic Trace)
@@ -25,23 +25,24 @@ Simultaneously, the unprimed circle (maintaining a constant $\alpha = 45^\circ$ 
 The total rotation matrix of the unprimed frame is:
 $$R(t) = R_y\!\left(\frac{\omega}{4}t - \alpha\right) R_x(\omega t)\, R_y(\alpha)$$
 where:
-- $R(0) = I_3$, so $\mathbf{P}(0) = (0, 0, R)^T$.
+- $R(0) = I_3$, so $\mathbf{P}(0) = R(-\cos\alpha, 0, \sin\alpha)^T$.
 - $\hat{x}(t) \cdot \hat{x}'(t) = \cos\alpha = \frac{\sqrt{2}}{2}$ is strictly constant ($45^\circ$) for all $t$.
 - The intersection line of the two circles is always $\pm R\hat{y}(t)$ (in the $z=0$ unprimed plane) since $\hat{y}(t) \perp \hat{x}(t)$ and $\hat{y}(t) \perp \hat{x}'(t)$ for all $t$.
 - The angular velocity vector is:
 $$\boldsymbol{\Omega}(t) = \frac{\omega}{4}\hat{E}_y + \omega\,\hat{x}'(t)$$
-Explicit Trajectory of $\mathbf{P}(t) = R\,\hat{z}(t) = R\,R(t)\hat{E}_z$:
+Explicit Trajectory of $\mathbf{P}(t) = -R\cos\alpha\,\hat{\mathbf{x}}(t) + R\sin\alpha\,\hat{\mathbf{z}}(t) = R\,R(t)\begin{bmatrix}-\cos\alpha \\ 0 \\ \sin\alpha\end{bmatrix}$:
+Since $R_y(\alpha)\begin{bmatrix}-\cos\alpha \\ 0 \\ \sin\alpha\end{bmatrix} = \begin{bmatrix}-\cos(2\alpha) \\ 0 \\ \sin(2\alpha)\end{bmatrix}$, we obtain:
 $$\mathbf{P}(t) = R\begin{bmatrix}
-\sin\alpha\cos\!\left(\frac{\omega}{4}t - \alpha\right) + \cos\alpha\sin\!\left(\frac{\omega}{4}t - \alpha\right)\cos(\omega t) \\[6pt]
--\cos\alpha\sin(\omega t) \\[6pt]
--\sin\alpha\sin\!\left(\frac{\omega}{4}t - \alpha\right) + \cos\alpha\cos\!\left(\frac{\omega}{4}t - \alpha\right)\cos(\omega t)
+-\cos(2\alpha)\cos\!\left(\frac{\omega}{4}t - \alpha\right) + \sin(2\alpha)\sin\!\left(\frac{\omega}{4}t - \alpha\right)\cos(\omega t) \\[6pt]
+-\sin(2\alpha)\sin(\omega t) \\[6pt]
+\cos(2\alpha)\sin\!\left(\frac{\omega}{4}t - \alpha\right) + \sin(2\alpha)\cos\!\left(\frac{\omega}{4}t - \alpha\right)\cos(\omega t)
 \end{bmatrix}$$
-Substituting $\alpha = \frac{\pi}{4}$ ($\sin\alpha = \cos\alpha = \frac{\sqrt{2}}{2}$):
+Substituting $\alpha = \frac{\pi}{4}$ ($\cos(2\alpha) = 0,\ \sin(2\alpha) = 1$):
 $$\boxed{
 \begin{aligned}
-X(t) &= \frac{\sqrt{2}}{2}R\left[\cos\!\left(\frac{\omega}{4}t - \frac{\pi}{4}\right) + \sin\!\left(\frac{\omega}{4}t - \frac{\pi}{4}\right)\cos(\omega t)\right] \\
-Y(t) &= -\frac{\sqrt{2}}{2}R\sin(\omega t) \\
-Z(t) &= \frac{\sqrt{2}}{2}R\left[-\sin\!\left(\frac{\omega}{4}t - \frac{\pi}{4}\right) + \cos\!\left(\frac{\omega}{4}t - \frac{\pi}{4}\right)\cos(\omega t)\right]
+X(t) &= R\sin\!\left(\frac{\omega}{4}t - \frac{\pi}{4}\right)\cos(\omega t) \\
+Y(t) &= -R\sin(\omega t) \\
+Z(t) &= R\cos\!\left(\frac{\omega}{4}t - \frac{\pi}{4}\right)\cos(\omega t)
 \end{aligned}
 }$$
 This traces a closed, 4-lobed spherical curve (periodic with period $T = \frac{8\pi}{\omega}$) on the sphere $X^2 + Y^2 + Z^2 = R^2$.
@@ -54,7 +55,7 @@ $$\mathbf{P}(t) = R\begin{bmatrix}
 -\cos\alpha\cos\!\left(\frac{\omega}{4}t + 2\alpha\right) - \sin\alpha\cos(\omega t)\sin\!\left(\frac{\omega}{4}t + 2\alpha\right) \\[6pt]
 -\sin(\omega t)\sin\!\left(\frac{\omega}{4}t + 2\alpha\right) \\[6pt]
 -\sin\alpha\cos\!\left(\frac{\omega}{4}t + 2\alpha\right) + \cos\alpha\cos(\omega t)\sin\!\left(\frac{\omega}{4}t + 2\alpha\right)
-\end{bmatrix}$$
+\end{bmatrix}, \qquad -\mathbf{P}(t) = -\begin{bmatrix} X(t) \\ Y(t) \\ Z(t) \end{bmatrix}$$
 For $\alpha = \frac{\pi}{4}$ ($2\alpha = \frac{\pi}{2}$, so $\cos(\frac{\omega}{4}t + \frac{\pi}{2}) = -\sin(\frac{\omega}{4}t)$ and $\sin(\frac{\omega}{4}t + \frac{\pi}{2}) = \cos(\frac{\omega}{4}t)$), the $\frac{\pi}{4}$ phase shift cancels cleanly:
 $$\boxed{
 \begin{aligned}

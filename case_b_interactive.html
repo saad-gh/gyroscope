@@ -151,15 +151,15 @@
       </div>
       <div>
         <div class="row">
-          <span>Inter-plane Angle α</span>
-          <span id="alphaLabel" class="stat">45°</span>
+          <span>Inter-plane Angle α (0°–90°)</span>
+          <span id="alphaLabel" class="stat">45.0°</span>
         </div>
-        <input id="alphaSlider" type="range" min="5" max="85" step="1" value="45" />
+        <input id="alphaSlider" type="range" min="0" max="90" step="0.5" value="45" />
       </div>
     </div>
 
     <div class="card">
-      <div class="row"><strong>Live Coordinates P(t)/R</strong></div>
+      <div class="row"><strong>Live Coordinates P(t)/R  (and -P(t))</strong></div>
       <div class="row"><span>X / R</span><span id="xVal" class="stat">0.000</span></div>
       <div class="row"><span>Y / R</span><span id="yVal" class="stat">0.000</span></div>
       <div class="row"><span>Z / R</span><span id="zVal" class="stat">1.000</span></div>
@@ -172,7 +172,12 @@
       <label class="legend-item">
         <input type="checkbox" id="showTrace" checked />
         <span class="swatch" style="background:#f97316"></span>
-        <span>Trace P(t) = -R cosα x̂ + R sinα ẑ</span>
+        <span>+P(t) = -R cosα x̂ + R sinα ẑ</span>
+      </label>
+      <label class="legend-item">
+        <input type="checkbox" id="showNegTrace" checked />
+        <span class="swatch" style="background:#06b6d4"></span>
+        <span>-P(t) = +R cosα x̂ - R sinα ẑ</span>
       </label>
       <label class="legend-item">
         <input type="checkbox" id="showUnprimed" checked />
@@ -355,7 +360,7 @@
       speedLabel.textContent = parseFloat(speedSlider.value).toFixed(1) + 'x';
     });
     alphaSlider.addEventListener('input', () => {
-      alphaLabel.textContent = alphaSlider.value + '°';
+      alphaLabel.textContent = parseFloat(alphaSlider.value).toFixed(1) + '°';
     });
 
     function generateGreatCircle(uHat, vHat, n = 120) {
@@ -422,25 +427,33 @@
       const ypHat = colVec(Rprime, 1);
       const zpHat = colVec(Rprime, 2);
 
-      // Full period faint trace + active trace
-      if (document.getElementById('showTrace').checked) {
-        const fullPts = [];
+      // Full period faint trace + active trace for +P(t) and -P(t)
+      const showPos = document.getElementById('showTrace').checked;
+      const showNeg = document.getElementById('showNegTrace').checked;
+      if (showPos || showNeg) {
+        const fullPts = [], fullNegPts = [];
         const N = 600;
         for (let i = 0; i <= N; i++) {
           const ti = (i / N) * T;
           const M = caseBMatrix(ti, omega, alpha);
-          fullPts.push(pointP(M, alpha));
+          const p = pointP(M, alpha);
+          fullPts.push(p);
+          fullNegPts.push([-p[0], -p[1], -p[2]]);
         }
-        drawPolyline3D(fullPts, 'rgba(249, 115, 22, 0.24)', 1.5, [3, 3]);
+        if (showPos) drawPolyline3D(fullPts, 'rgba(249, 115, 22, 0.24)', 1.5, [3, 3]);
+        if (showNeg) drawPolyline3D(fullNegPts, 'rgba(6, 182, 212, 0.24)', 1.5, [3, 3]);
 
-        const histPts = [];
+        const histPts = [], histNegPts = [];
         const steps = Math.max(2, Math.floor(normTime * N));
         for (let i = 0; i <= steps; i++) {
           const ti = (i / N) * T;
           const M = caseBMatrix(ti, omega, alpha);
-          histPts.push(pointP(M, alpha));
+          const p = pointP(M, alpha);
+          histPts.push(p);
+          histNegPts.push([-p[0], -p[1], -p[2]]);
         }
-        drawPolyline3D(histPts, '#f97316', 3.0);
+        if (showPos) drawPolyline3D(histPts, '#f97316', 3.0);
+        if (showNeg) drawPolyline3D(histNegPts, '#06b6d4', 3.0);
       }
 
       if (document.getElementById('showZ0').checked) {
@@ -467,10 +480,17 @@
         drawPoint3D(p2, '#facc15', 5);
       }
 
-      // Draw P(t) vector & point
+      // Draw +P(t) and -P(t) vectors & points
       const pNow = pointP(Rmat, alpha);
-      drawPolyline3D([[0,0,0], pNow], '#ef4444', 2.4);
-      drawPoint3D(pNow, '#ef4444', 7);
+      const negPNow = [-pNow[0], -pNow[1], -pNow[2]];
+      if (showPos) {
+        drawPolyline3D([[0,0,0], pNow], '#ef4444', 2.4);
+        drawPoint3D(pNow, '#ef4444', 7);
+      }
+      if (showNeg) {
+        drawPolyline3D([[0,0,0], negPNow], '#06b6d4', 2.4);
+        drawPoint3D(negPNow, '#22d3ee', 7);
+      }
 
       // Update live stats
       document.getElementById('xVal').textContent = pNow[0].toFixed(3);
