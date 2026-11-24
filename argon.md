@@ -16,6 +16,9 @@ Since both normals $\hat{x}(t)$ and $\hat{x}'(t)$ are perpendicular to the inter
 $$\hat{x}(t) \cdot \hat{x}'(t) = \cos\alpha$$
 Taking the unprimed frame aligned with the inertial frame at $t = 0$, i.e., $\hat{x}(0)=\hat{E}_x,\ \hat{y}(0)=\hat{E}_y,\ \hat{z}(0)=\hat{E}_z$, the initial primed normal is tilted by $\alpha$ about $\hat{E}_y$:
 $$\hat{x}'(0) = R_y(-\alpha)\hat{E}_x = \cos\alpha\,\hat{E}_x + \sin\alpha\,\hat{E}_z = \begin{bmatrix} \cos\alpha \\ 0 \\ \sin\alpha \end{bmatrix}$$
+5. Perpendicular Circle through $\pm\mathbf{P}(t)$ (lies in the unprimed $xz$-plane $\text{span}\{\hat{x}(t), \hat{z}(t)\}$, normal $\hat{y}(t)$):
+$$\mathbf{r}_{\perp}(\psi, t) = R\cos\psi\,\hat{x}(t) + R\sin\psi\,\hat{z}(t), \qquad \psi \in [0, 2\pi)$$
+Since $\hat{y}(t) \perp \hat{x}(t)$, this circle's plane is strictly perpendicular ($90^\circ$) to the unprimed circle's plane ($yz$-plane) and passes through $+\mathbf{P}(t)$ at $\psi = \pi - \alpha$ and $-\mathbf{P}(t)$ at $\psi = -\alpha$ for all $\alpha \in [0^\circ, 90^\circ]$.
 2. Coupling the Two Rotations ($\omega_1 = \omega$ and $\omega_2 = \frac{\omega}{4}$)
 There is a key kinematic distinction in how the two rotations combine in 3D:
 Case A: Hierarchical / Precessing Coupling (Dynamic $\hat{x}'(t)$ — Non-trivial Gyroscopic Trace)

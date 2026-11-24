@@ -180,6 +180,11 @@
         <span>-P(t) = +R cosα x̂ - R sinα ẑ</span>
       </label>
       <label class="legend-item">
+        <input type="checkbox" id="showPerpCircle" checked />
+        <span class="swatch" style="background:#f43f5e"></span>
+        <span>Perp Circle (xz plane through ±P)</span>
+      </label>
+      <label class="legend-item">
         <input type="checkbox" id="showUnprimed" checked />
         <span class="swatch" style="background:#38bdf8"></span>
         <span>Unprimed Circle (yz) & Normal x̂</span>
@@ -458,6 +463,10 @@
 
       if (document.getElementById('showZ0').checked) {
         drawPolyline3D(generateGreatCircle(xHat, yHat, 120), 'rgba(192, 132, 252, 0.75)', 1.5, [4, 4]);
+      }
+
+      if (document.getElementById('showPerpCircle').checked) {
+        drawPolyline3D(generateGreatCircle(xHat, zHat, 120), '#f43f5e', 2.2);
       }
 
       if (document.getElementById('showPrimed').checked) {

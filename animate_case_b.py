@@ -185,6 +185,7 @@ def create_animation(
     # Dynamic plot elements
     unprimed_circle_line, = ax.plot([], [], [], color="#1c7ed6", linewidth=2.2, label="Unprimed Circle ($yz$ plane)")
     primed_circle_line, = ax.plot([], [], [], color="#2b8a3e", linewidth=2.0, linestyle="-.", label="Primed Circle ($y'z'$ plane)")
+    perp_circle_line, = ax.plot([], [], [], color="#e64980", linewidth=2.0, label="Perp Circle ($xz$ plane through $\\pm P$)")
     z0_circle_line, = ax.plot([], [], [], color="#862e9c", linewidth=1.1, linestyle=":", alpha=0.7, label="$z=0$ Dynamic Plane ($xy$)")
 
     intersect_line, = ax.plot([], [], [], color="#f59f00", linewidth=2.4, label="Intersection Axis $\\pm R\\hat{y}(t)$")
@@ -254,6 +255,11 @@ def create_animation(
         primed_circle_line.set_data(c_primed[0], c_primed[1])
         primed_circle_line.set_3d_properties(c_primed[2])
 
+        # 2b. Perpendicular circle in span(x_hat, z_hat) passing through +P(t) and -P(t)
+        c_perp = R * (np.outer(x_hat, np.cos(phi)) + np.outer(z_hat, np.sin(phi)))
+        perp_circle_line.set_data(c_perp[0], c_perp[1])
+        perp_circle_line.set_3d_properties(c_perp[2])
+
         # 3. z=0 dynamic plane great circle in span(x_hat, y_hat)
         c_z0 = R * (np.outer(x_hat, np.cos(phi)) + np.outer(y_hat, np.sin(phi)))
         z0_circle_line.set_data(c_z0[0], c_z0[1])
@@ -309,6 +315,7 @@ def create_animation(
         return (
             unprimed_circle_line,
             primed_circle_line,
+            perp_circle_line,
             z0_circle_line,
             intersect_line,
             intersect_pts,
