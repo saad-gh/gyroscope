@@ -185,6 +185,11 @@
         <span>Perp Circle (xz plane through ±P)</span>
       </label>
       <label class="legend-item">
+        <input type="checkbox" id="showPerpNormalTrail" checked />
+        <span class="swatch" style="background:#eab308"></span>
+        <span>Perp Circle Normal Trail ±R ŷ(t)</span>
+      </label>
+      <label class="legend-item">
         <input type="checkbox" id="showUnprimed" checked />
         <span class="swatch" style="background:#38bdf8"></span>
         <span>Unprimed Circle (yz) & Normal x̂</span>
@@ -467,6 +472,25 @@
 
       if (document.getElementById('showPerpCircle').checked) {
         drawPolyline3D(generateGreatCircle(xHat, zHat, 120), '#f43f5e', 2.2);
+      }
+
+      if (document.getElementById('showPerpNormalTrail').checked) {
+        const N_trail = 480;
+        const steps_trail = Math.max(2, Math.floor(normTime * N_trail));
+        const posYTrail = [], negYTrail = [];
+        for (let i = 0; i <= steps_trail; i++) {
+          const ti = (i / N_trail) * T;
+          const M = caseBMatrix(ti, omega, alpha);
+          const yh = colVec(M, 1);
+          posYTrail.push(yh);
+          negYTrail.push([-yh[0], -yh[1], -yh[2]]);
+          // Draw swept radial vector spokes at regular intervals
+          if (i % 10 === 0) {
+            drawPolyline3D([[yh[0], yh[1], yh[2]], [-yh[0], -yh[1], -yh[2]]], 'rgba(250, 204, 21, 0.20)', 1.0);
+          }
+        }
+        drawPolyline3D(posYTrail, '#eab308', 2.8);
+        drawPolyline3D(negYTrail, 'rgba(234, 179, 8, 0.75)', 2.2, [4, 3]);
       }
 
       if (document.getElementById('showPrimed').checked) {

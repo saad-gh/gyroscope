@@ -52,19 +52,33 @@ def case_b_trace_explicit(t: np.ndarray, R: float = 1.0, omega: float = 1.0, alp
     return np.vstack([X, Y, Z])
 
 
+def case_b_perp_normal_explicit(t: np.ndarray, R: float = 1.0, omega: float = 1.0, alpha: float = np.pi / 4) -> np.ndarray:
+    """
+    Trajectory of the vector Q(t) = R * y_hat(t) perpendicular to the center of the Perp Circle (xz-plane):
+        X_Q(t) = -R * sin(alpha) * sin(omega * t)
+        Y_Q(t) =  R * cos(omega * t)
+        Z_Q(t) =  R * cos(alpha) * sin(omega * t)
+    """
+    X = -R * np.sin(alpha) * np.sin(omega * t)
+    Y = R * np.cos(omega * t)
+    Z = R * np.cos(alpha) * np.sin(omega * t)
+    return np.vstack([X, Y, Z])
+
+
 def generate_overview_figure(R: float = 1.0, omega: float = 1.0, alpha: float = np.pi / 4, out_path: str = "case_b_overview.png"):
     T = 8.0 * np.pi / omega
     t_dense = np.linspace(0.0, T, 2000)
     P = case_b_trace_explicit(t_dense, R=R, omega=omega, alpha=alpha)
     neg_P = -P
+    Q = case_b_perp_normal_explicit(t_dense, R=R, omega=omega, alpha=alpha)
     alpha_deg = np.degrees(alpha)
 
     fig = plt.figure(figsize=(14, 10), dpi=140)
-    fig.suptitle(f"Case B: Spherical Traces of $\\pm P(t) = \\mp R\\,\\cos\\alpha\\,\\hat{{x}}(t) \\pm R\\,\\sin\\alpha\\,\\hat{{z}}(t)$\n"
+    fig.suptitle(f"Case B: Spherical Traces of $\\pm P(t)$ and Perp Circle Normal $\\pm R\\hat{{y}}(t)$\n"
                  f"$R(t) = R_y(-\\alpha)\\,R_x(\\omega t)\\,R_y(\\frac{{\\omega}}{{4}}t + \\alpha),\\ \\alpha = {alpha_deg:.1f}^\\circ$",
                  fontsize=13, fontweight="bold")
 
-    # 1. 3D Sphere + Full Traces (+P and -P)
+    # 1. 3D Sphere + Full Traces (+P, -P, and Perp Circle Normal Q)
     ax3d = fig.add_subplot(2, 2, 1, projection="3d")
     u_sph = np.linspace(0, 2 * np.pi, 48)
     v_sph = np.linspace(0, np.pi, 24)
@@ -76,6 +90,7 @@ def generate_overview_figure(R: float = 1.0, omega: float = 1.0, alpha: float = 
 
     ax3d.plot(P[0], P[1], P[2], color="#d9480f", linewidth=2.0, label="Trace $+P(t)$")
     ax3d.plot(neg_P[0], neg_P[1], neg_P[2], color="#0c8599", linewidth=2.0, linestyle="--", label="Trace $-P(t)$")
+    ax3d.plot(Q[0], Q[1], Q[2], color="#f59f00", linewidth=2.0, label="Perp Circle Normal Trail $\\pm R\\hat{y}(t)$")
     ax3d.scatter([P[0, 0]], [P[1, 0]], [P[2, 0]], color="#e03131", s=45, zorder=5, label="$+P(0)$")
     ax3d.scatter([neg_P[0, 0]], [neg_P[1, 0]], [neg_P[2, 0]], color="#1098ad", s=45, zorder=5, label="$-P(0)$")
 
@@ -188,8 +203,11 @@ def create_animation(
     perp_circle_line, = ax.plot([], [], [], color="#e64980", linewidth=2.0, label="Perp Circle ($xz$ plane through $\\pm P$)")
     z0_circle_line, = ax.plot([], [], [], color="#862e9c", linewidth=1.1, linestyle=":", alpha=0.7, label="$z=0$ Dynamic Plane ($xy$)")
 
-    intersect_line, = ax.plot([], [], [], color="#f59f00", linewidth=2.4, label="Intersection Axis $\\pm R\\hat{y}(t)$")
+    intersect_line, = ax.plot([], [], [], color="#f59f00", linewidth=2.4, label="Perp Circle Normal $\\pm R\\hat{y}(t)$")
     intersect_pts, = ax.plot([], [], [], "o", color="#f59f00", markersize=6)
+    perp_normal_trail_line, = ax.plot([], [], [], color="#f59f00", linewidth=2.0, alpha=0.85, label="Swept Trail of $+R\\hat{y}(t)$")
+    neg_perp_normal_trail_line, = ax.plot([], [], [], color="#f59f00", linewidth=1.6, linestyle="--", alpha=0.65, label="Swept Trail of $-R\\hat{y}(t)$")
+    perp_normal_spokes_line, = ax.plot([], [], [], color="#fcc419", linewidth=0.9, alpha=0.32)
 
     normal_unprimed_line, = ax.plot([], [], [], color="#1c7ed6", linewidth=1.6, alpha=0.85, label="Unprimed Normal $\\hat{x}(t)$")
     normal_primed_line, = ax.plot([], [], [], color="#2b8a3e", linewidth=1.6, alpha=0.85, label="Primed Normal $\\hat{x}'(t)$")
@@ -307,9 +325,27 @@ def create_animation(
         neg_trace_line.set_data(neg_P_hist[0], neg_P_hist[1])
         neg_trace_line.set_3d_properties(neg_P_hist[2])
 
+        # 7. Swept trail of the Perp Circle normal +-R * y_hat(t)
+        Q_hist = case_b_perp_normal_explicit(t_hist, R=R, omega=omega, alpha=cur_alpha)
+        neg_Q_hist = -Q_hist
+        perp_normal_trail_line.set_data(Q_hist[0], Q_hist[1])
+        perp_normal_trail_line.set_3d_properties(Q_hist[2])
+        neg_perp_normal_trail_line.set_data(neg_Q_hist[0], neg_Q_hist[1])
+        neg_perp_normal_trail_line.set_3d_properties(neg_Q_hist[2])
+
+        t_spokes = np.linspace(0.0, max(t, 1e-6), max(2, frame_idx // 3 + 2))
+        Q_spokes = case_b_perp_normal_explicit(t_spokes, R=R, omega=omega, alpha=cur_alpha)
+        sx, sy, sz = [], [], []
+        for k in range(Q_spokes.shape[1]):
+            sx.extend([-Q_spokes[0, k], Q_spokes[0, k], np.nan])
+            sy.extend([-Q_spokes[1, k], Q_spokes[1, k], np.nan])
+            sz.extend([-Q_spokes[2, k], Q_spokes[2, k], np.nan])
+        perp_normal_spokes_line.set_data(np.asarray(sx), np.asarray(sy))
+        perp_normal_spokes_line.set_3d_properties(np.asarray(sz))
+
         angle_deg = np.degrees(np.arccos(np.clip(np.dot(x_hat, xp_hat), -1.0, 1.0)))
         title_text.set_text(
-            f"Case B Spherical Traces of ±P(t)  |  t/T = {t/T:.2f}  |  "
+            f"Case B Spherical Traces of ±P(t) & ±Rŷ(t)  |  t/T = {t/T:.2f}  |  "
             f"Inter-plane Angle α = {angle_deg:.1f}°"
         )
         return (
@@ -319,6 +355,9 @@ def create_animation(
             z0_circle_line,
             intersect_line,
             intersect_pts,
+            perp_normal_trail_line,
+            neg_perp_normal_trail_line,
+            perp_normal_spokes_line,
             normal_unprimed_line,
             normal_primed_line,
             trace_line,

@@ -19,6 +19,8 @@ $$\hat{x}'(0) = R_y(-\alpha)\hat{E}_x = \cos\alpha\,\hat{E}_x + \sin\alpha\,\hat
 5. Perpendicular Circle through $\pm\mathbf{P}(t)$ (lies in the unprimed $xz$-plane $\text{span}\{\hat{x}(t), \hat{z}(t)\}$, normal $\hat{y}(t)$):
 $$\mathbf{r}_{\perp}(\psi, t) = R\cos\psi\,\hat{x}(t) + R\sin\psi\,\hat{z}(t), \qquad \psi \in [0, 2\pi)$$
 Since $\hat{y}(t) \perp \hat{x}(t)$, this circle's plane is strictly perpendicular ($90^\circ$) to the unprimed circle's plane ($yz$-plane) and passes through $+\mathbf{P}(t)$ at $\psi = \pi - \alpha$ and $-\mathbf{P}(t)$ at $\psi = -\alpha$ for all $\alpha \in [0^\circ, 90^\circ]$.
+The vector perpendicular to the center of this Perp Circle is $\pm\mathbf{Q}(t) = \pm R\,\hat{y}(t)$ (since $\hat{z}(t) \times \hat{x}(t) = \hat{y}(t)$). Under Case B, its trajectory and swept trail are:
+$$\mathbf{Q}(t) = R\,\hat{y}(t) = R\,R_y(-\alpha)\,R_x(\omega t)\,\hat{E}_y = R\begin{bmatrix} -\sin\alpha\sin(\omega t) \\[4pt] \cos(\omega t) \\[4pt] \cos\alpha\sin(\omega t) \end{bmatrix}$$
 2. Coupling the Two Rotations ($\omega_1 = \omega$ and $\omega_2 = \frac{\omega}{4}$)
 There is a key kinematic distinction in how the two rotations combine in 3D:
 Case A: Hierarchical / Precessing Coupling (Dynamic $\hat{x}'(t)$ — Non-trivial Gyroscopic Trace)
